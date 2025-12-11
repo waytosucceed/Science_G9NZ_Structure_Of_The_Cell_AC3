@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activity 3</title>
+    <link rel="icon" type="image/x-icon" href= "Logo_last.png" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <style>
+        body {
+            /* background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); */
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        /* .header {
+            width: 100%;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            padding: 15px 0;
+            background: linear-gradient(90deg, #2c3e50 0%, #3498db 100%);
+            margin-bottom: 30px;
+        } */
+        
+        .main-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 20px auto;
+            /* max-width: 1000px; */
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .activity-title {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 2.5rem;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .subject-badge {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            display: inline-block;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+        
+        .question-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid #4ecdc4;
+            transition: all 0.3s ease;
+        }
+        
+        .question-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .question-number {
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-right: 15px;
+        }
+        
+        .question-text {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+        
+        .answer-btn {
+            background: linear-gradient(45deg, #4ecdc4, #44a08d);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(78, 205, 196, 0.3);
+        }
+        
+        .answer-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(78, 205, 196, 0.4);
+            background: linear-gradient(45deg, #44a08d, #4ecdc4);
+        }
+        
+        .hide-btn {
+            background: linear-gradient(45deg, #ff6b6b, #ff5252);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+        }
+        
+        .hide-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+            background: linear-gradient(45deg, #ff5252, #ff6b6b);
+        }
+        
+        .answer-content {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 20px;
+            border-left: 4px solid #4ecdc4;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .answer-title {
+            color: #2c3e50;
+            font-weight: bold;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+        
+        .state-section {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 3px solid #ff6b6b;
+        }
+        
+        .state-title {
+            color: #ff6b6b;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .examples {
+            background: rgba(78, 205, 196, 0.1);
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-style: italic;
+            color: #2c3e50;
+        }
+        
+        .instructions-section {
+            background: linear-gradient(135deg, #EEEEEE 0%, #E8E8E8 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 40px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .instructions-title {
+            text-align: center;
+            color: #2c3e50;
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        
+        .instructions-list {
+            font-size: 1.2rem;
+            color: #34495e;
+            line-height: 1.8;
+        }
+        
+        .instructions-list li {
+            margin-bottom: 12px;
+            padding-left: 10px;
+        }
+        
+        .instructions-list a {
+            color: #3498db;
+            font-weight: bold;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .instructions-list a:hover {
+            color: #2980b9;
+        }
+    </style>
+</head>
+<body>
+    <div class="header" style="width:100%; box-shadow:5px 5px 10px rgb(0, 0, 0); padding-bottom:10px;">
+        <img src="Logo.png" width="5%" style="float:left; margin-top:22px;" class="img-responsive">
+        <span><img src="header.png" width="30%" height="auto" class="img-responsive"></span>
+    </div>
+
+    <div class="container">
+        <div class="main-container">
+            <!-- Instructions Section -->
+            <div class="instructions-section" style="margin-bottom: 2%;">
+                <h3 class="instructions-title">📋 Instructions</h3>
+                <ol class="instructions-list">
+                  <li> Read the question and discuss your answer with the teacher</li>
+<li>After discussion, click on Show Answer and note it down on your notebook</li>
+                </ol>
+            </div>
+            <h1 class="activity-title">Short Answer Questions</h1>
+            
+
+<div class="question-card">
+    <div class="d-flex align-items-start">
+        <span class="question-number">Q1</span>
+        <div class="flex-grow-1">
+            <div class="question-text">
+               Why does the skin of fingers shrink when you wash clothes for a long time?
+               <br><i><b>Hint:</b> Soap solution is a very concentrated solution. </i>
+
+            </div>
+            <button class="answer-btn" onclick="toggleAnswer('answer1', this)">
+                🔍 Show Answer
+            </button>
+            <div id="answer1" class="answer-content" style="display: none;">
+                When we wash clothes or soak our hands in water for a long time, the skin of our fingers shrinks because of exosmosis. Soap solution is a very concentrated solution, so it acts as a hypertonic solution, and the outer layers of the skin lose their internal water into the soap solution. This loss of water from the skin cells causes them to shrink, leading to the wrinkled appearance on the fingers.
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="question-card">
+    <div class="d-flex align-items-start">
+        <span class="question-number">Q2</span>
+        <div class="flex-grow-1">
+            <div class="question-text">
+                During cooking salt is often added to vegetables. Soon after adding salt the vegetables start releasing water. What mechanism is responsible for this?
+            </div>
+            <button class="answer-btn" onclick="toggleAnswer('answer2', this)">
+                🔍 Show Answer
+            </button>
+            <div id="answer2" class="answer-content" style="display: none;">
+                <p>
+                    The mechanism responsible is Exosmosis. When salt is added to vegetables, it creates a hypertonic environment outside the vegetable cells. Water inside the cells moves out into the surrounding solution to balance the concentration difference. This movement of water from the cells to the exterior is driven by exosmosis, which is why the vegetables start releasing water soon after adding salt.
+                 </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="question-card">
+    <div class="d-flex align-items-start">
+        <span class="question-number">Q3</span>
+        <div class="flex-grow-1">
+            <div class="question-text">
+               How do gases like carbon dioxide and oxygen move in and out of the cell?
+            </div>
+            <button class="answer-btn" onclick="toggleAnswer('answer3', this)">
+                🔍 Show Answer
+            </button>
+            <div id="answer3" class="answer-content" style="display: none;">
+                <p>
+                   Important gases like oxygen and carbon dioxide move in and out of the cell through the cell membrane by a process called diffusion.
+
+<br>When a cell uses oxygen to produce energy, the concentration of oxygen inside the cell decreases. Since the concentration of oxygen is higher outside the cell (in blood), oxygen diffuses into the cell through the cell membrane.
+
+<br>Similarly, as carbon dioxide is produced inside the cell, its concentration becomes higher inside than outside, so it diffuses out of the cell.
+
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="question-card">
+    <div class="d-flex align-items-start">
+        <span class="question-number">Q4</span>
+        <div class="flex-grow-1">
+            <div class="question-text">
+                What are the consequences of the following conditions?
+<ol type="a">
+    <li>A cell containing higher water concentration than the surrounding medium: _______________</li>
+<li>A cell having low water concentration than the surrounding medium: _______________</li>
+<li>A cell having equal water concentration to its surrounding medium: _______________</li>
+</ol>
+
+<i><b>Hint:</b> Endosmosis, No effect, Exosmosis</i>
+            </div>
+            <button class="answer-btn" onclick="toggleAnswer('answer4', this)">
+                🔍 Show Answer
+            </button>
+            <div id="answer4" class="answer-content" style="display: none;">
+                <ol type="a">
+                    <li>A cell containing higher water concentration than the surrounding medium: <b>__Exosmosis__</b></li>
+<li>A cell having low water concentration than the surrounding medium: <b>__Endosmosis__</b></li>
+<li>A cell having equal water concentration to its surrounding medium: <b>__No_effect__</b></li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="question-card">
+    <div class="d-flex align-items-start">
+        <span class="question-number">Q5</span>
+        <div class="flex-grow-1">
+            <div class="question-text">
+                Why is the cell membrane called a selectively permeable membrane?
+            </div>
+            <button class="answer-btn" onclick="toggleAnswer('answer5', this)">
+                🔍 Show Answer
+            </button>
+            <div id="answer5" class="answer-content" style="display: none;">
+                <p>
+                    The cell membrane, or plasma membrane, is known as a selectively permeable membrane because it regulates the movement of substances in and out of the cell. This means that the cell membrane allows only the required substances to enter and prevents harmful substances from entering the cell.
+                </p>
+               
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="question-card">
+    <div class="d-flex align-items-start">
+        <span class="question-number">Q6</span>
+        <div class="flex-grow-1">
+            <div class="question-text">
+               What would happen if the plasma membrane ruptures or breaks down?
+            </div>
+            <button class="answer-btn" onclick="toggleAnswer('answer6', this)">
+                🔍 Show Answer
+            </button>
+            <div id="answer6" class="answer-content" style="display: none;">
+                <p>
+                    If the plasma membrane of a cell is ruptured or damaged, the cell will die. The plasma membrane regulates the movement of substances in and out of the cell through processes like diffusion and osmosis. If it breaks down, the cell may leak its contents, and eventually die.
+                </p>
+               
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="question-card">
+    <div class="d-flex align-items-start">
+        <span class="question-number">Q7</span>
+        <div class="flex-grow-1">
+            <div class="question-text">
+                What is Osmosis?
+            </div>
+            <button class="answer-btn" onclick="toggleAnswer('answer7', this)">
+                🔍 Show Answer
+            </button>
+            <div id="answer7" class="answer-content" style="display: none;">
+                <p>
+                    Osmosis is the movement of solvent particles like water from an area of lower solute concentration (more water) to an area of higher solute concentration (less water) through a selectively permeable membrane such as the cell membrane, until the concentration on both sides becomes equal.
+                </p>
+               
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+            <!-- Instructions Section -->
+            
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(answerId, button) {
+            const answerDiv = document.getElementById(answerId);
+            
+            if (answerDiv.style.display === 'none') {
+                answerDiv.style.display = 'block';
+                button.innerHTML = '🙈 Hide Answer';
+                button.className = 'hide-btn';
+            } else {
+                answerDiv.style.display = 'none';
+                button.innerHTML = '🔍 Show Answer';
+                button.className = 'answer-btn';
+            }
+        }
+    </script>
+</body>
+</html>
